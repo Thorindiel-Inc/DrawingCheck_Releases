@@ -30,10 +30,14 @@ console in the background; AutoCAD's window does not open). A DXF needs nothing 
 
 ## Updates
 
-When it starts, the installed program asks this repository whether there is a newer version. If
-there is, it asks you before it downloads and installs it; without internet nothing happens. What
-changed in each version is in the notes of each release, and the program shows the newest changes
-on its first start after an update.
+When it starts, and every 6 hours while it stays open, the installed program asks this repository
+whether there is a newer version. If there is, it asks you before it downloads and installs it;
+without internet nothing happens. **Check for updates** in the window's header looks at once and
+always says what it found: a newer version, that yours is the newest, or why it could not look.
+Versions before 0.8.1 have no such button and look only when they start.
+
+What changed in each version is in the notes of each release, and the program shows the newest
+changes on its first start after an update.
 
 ## Your drawings stay on your PC
 
@@ -87,9 +91,14 @@ Windows gerekir. DWG kontrolü için aynı bilgisayarda AutoCAD 2013 veya daha y
 
 ### Güncellemeler
 
-Kurulu program açılırken bu depoya daha yeni bir sürüm olup olmadığını sorar. Varsa, indirip
-kurmadan önce size sorar; internet yoksa bir şey olmaz. Her sürümde neyin değiştiği o sürümün
-notlarındadır; program güncellemeden sonraki ilk açılışta en yeni değişiklikleri gösterir.
+Kurulu program açılırken ve açık kaldığı sürece 6 saatte bir bu depoya daha yeni bir sürüm olup
+olmadığını sorar. Varsa, indirip kurmadan önce size sorar; internet yoksa bir şey olmaz.
+Pencerenin başlığındaki **Güncellemeleri denetle** düğmesi hemen bakar ve ne bulduğunu her zaman
+söyler: yeni bir sürüm, sizinkinin en yeni olduğu ya da neden bakamadığı. 0.8.1'den önceki
+sürümlerde bu düğme yoktur; onlar yalnızca açılırken bakar.
+
+Her sürümde neyin değiştiği o sürümün notlarındadır; program güncellemeden sonraki ilk açılışta en
+yeni değişiklikleri gösterir.
 
 ### Çizimleriniz bilgisayarınızda kalır
 
