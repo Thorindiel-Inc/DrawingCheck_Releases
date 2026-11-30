@@ -1,16 +1,18 @@
 # Drawing check
 
-Checks reinforcement, formwork and general-arrangement drawings (DWG / DXF) for errors and writes
+Checks reinforcement, formwork and general-arrangement drawings (DWG / DXF) for errors and writes:
 
-- an **Excel report**: one row per finding, with the bar schedule and the callouts exactly as the
-  program read them, so every finding can be traced back;
+- an **Excel report**: one row per finding, the bar schedule and callouts exactly as the
+  program read them so every finding can be traced back, and a **What was checked** sheet
+  showing what each check judged or skipped;
 - a **marked-up copy** of the drawing: a ring and a numbered note at each finding, on a red
   `KONTROL` layer. The numbers match the report's rows.
 
 Among other things it checks the bar schedule's arithmetic, the callouts against the schedule,
-typed-over dimensions and dimension chains, lap lengths, bar lengths against the concrete, level
-marks, coordinates, and the sheet's texts and title block. A whole folder can be checked as one
-set, its drawings also against each other. In English or Turkish.
+typed-over dimensions and dimension chains, lap lengths, bar lengths and stirrups against the
+concrete, range-arrow counts, construction-joint dowels, level marks and profile bands,
+coordinates, and the sheet's texts and title block. A whole folder can be checked as one set,
+comparing its drawings against each other as well. Available in English and Turkish.
 
 **Türkçe:** [aşağıda](#türkçe).
 
@@ -25,8 +27,24 @@ This repository holds only the installers. The source code is not public.
 3. Windows may say the publisher is unknown: the Setup is not code-signed. Choose
    **More info**, then **Run anyway**.
 
-Needs Windows. Checking a DWG needs AutoCAD 2013 or newer on the same PC (the program uses its
-console in the background; AutoCAD's window does not open). A DXF needs nothing else.
+Needs Windows. Checking a DWG needs AutoCAD 2013 or newer on the same PC (the program runs
+AutoCAD's console silently in the background; no AutoCAD or command-prompt window opens).
+A DXF needs nothing else.
+
+## Using the program
+
+The window works in three steps:
+
+1. **Start:** choose **A drawing** or **A folder (set)**, set the options in one form (output
+   folder, structure type or **Auto**, project profile, sheets, marked-up copy), or reopen any
+   of your last 10 checks from **Recent checks**.
+2. **While it runs:** see a line per drawing as it finishes, and press **Stop** at any time to
+   cancel the check and delete only that run's partial files (earlier checks are never touched).
+3. **Results:** browse **Drawings and sheets** on the left with their error, warning and note
+   counts; switch between **Findings** and **What was checked** (so a real pass can be told
+   apart from nothing read); review findings with **✓ Correct** / **✗ Wrong** (marks carry over
+   to new revisions of the same drawing); and open the Excel report, marked-up drawing or output
+   folder, or print directly.
 
 ## Updates
 
@@ -65,13 +83,15 @@ Donatı, kalıp ve genel yerleşim çizimlerini (DWG / DXF) hatalara karşı kon
 yazar:
 
 - bir **Excel raporu**: her bulgu bir satır; programın okuduğu haliyle metraj tablosu ve donatı
-  açıklamaları da içindedir, böylece her bulgunun nereden geldiği izlenebilir;
+  açıklamaları (böylece her bulgunun nereden geldiği izlenebilir) ile her kontrolün neyi
+  değerlendirip neyi atladığını gösteren **Neler kontrol edildi** sayfası da içindedir;
 - çizimin **işaretli kopyası**: her bulgunun yerinde bir halka ve numaralı bir not, kırmızı
   `KONTROL` katmanında. Numaralar rapordaki satırlarla aynıdır.
 
 Başka kontrollerin yanında metraj tablosunun hesaplarını, açıklamaları tabloya karşı, üzerine
-yazılmış ölçüleri ve ölçü zincirlerini, bindirme boylarını, donatı boylarını betona karşı, kot
-işaretlerini, koordinatları, paftanın yazılarını ve antedini kontrol eder. Bir klasör tek bir set
+yazılmış ölçüleri ve ölçü zincirlerini, bindirme boylarını, donatı ve etriye boylarını betona
+karşı, donatı yayılım oklarındaki adetleri, inşaat derzi filizlerini, kot işaretlerini ve boykesit
+bantlarını, koordinatları, paftanın yazılarını ve antedini kontrol eder. Bir klasör tek bir set
 olarak kontrol edilebilir; çizimleri birbirleriyle de karşılaştırılır. Türkçe veya İngilizce.
 
 Bu depoda yalnızca kurulum dosyaları vardır; kaynak kodu açık değildir.
@@ -86,8 +106,24 @@ Bu depoda yalnızca kurulum dosyaları vardır; kaynak kodu açık değildir.
    **Ek bilgi**'yi, sonra **Yine de çalıştır**'ı seçin.
 
 Windows gerekir. DWG kontrolü için aynı bilgisayarda AutoCAD 2013 veya daha yenisi gerekir
-(program arka planda AutoCAD'in konsolunu kullanır; AutoCAD penceresi açılmaz). DXF için başka bir
-şey gerekmez.
+(program arka planda AutoCAD'in konsolunu sessizce kullanır; AutoCAD ya da komut istemi penceresi
+açılmaz). DXF için başka bir şey gerekmez.
+
+### Programı kullanma
+
+Pencere üç adımda çalışır:
+
+1. **Başlangıç:** **Bir çizim** veya **Bir klasör (set)** seçin, seçenekleri tek bir formda
+   belirleyin (çıktı klasörü, yapı tipi veya **Otomatik**, proje profili, paftalar, işaretli kopya)
+   ya da **Son kontroller** listesinden son 10 kontrolünüzden birini yeniden açın.
+2. **Çalışırken:** her çizim bittikçe bir satır görünür; istediğiniz anda **Durdur** düğmesiyle
+   kontrolü iptal edip yalnızca o çalıştırmanın yazdıklarını silebilirsiniz (önceki kontroller hiç
+   ellenmez).
+3. **Sonuçlar:** solda hata, uyarı ve not sayılarıyla **Çizimler ve paftalar** listesi; **Bulgular**
+   ve **Neler kontrol edildi** sekmeleri (böylece gerçek bir geçiş, hiçbir şey okunmamasından ayırt
+   edilebilir); **✓ Doğru** / **✗ Yanlış** düğmeleriyle bulgu inceleme (işaretler aynı çizimin yeni
+   revizyonlarına taşınır); ve Excel raporunu, işaretli çizimi ya da çıktı klasörünü açma veya
+   doğrudan yazdırma düğmeleri.
 
 ### Güncellemeler
 
